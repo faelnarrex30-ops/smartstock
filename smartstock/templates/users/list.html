@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}User Management{% endblock %}
+{% block heading %}User Management{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="report-head"><p class="muted">Only the owner can see this page.</p>
+  <a class="btn btn-primary" href="{{ url_for('users.add') }}">+ Add Staff Account</a></div>
+  <table class="table">
+    <thead><tr><th>Full name</th><th>Username</th><th>Role</th><th>Status</th><th>Created</th><th></th></tr></thead>
+    <tbody>
+    {% for u in users %}
+      <tr class="{{ 'inactive' if not u.is_active }}"><td>{{ u.full_name }}</td><td>{{ u.username }}</td>
+      <td>{{ 'Owner' if u.role == 'OWNER' else 'Staff' }}</td>
+      <td>{% if u.is_active %}<span class="tag tag-ok">Active</span>{% else %}<span class="tag tag-off">Deactivated</span>{% endif %}</td>
+      <td>{{ u.created_at[:10] }}</td>
+      <td><a class="btn btn-sm btn-light" href="{{ url_for('users.edit', user_id=u.user_id) }}">Edit</a></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

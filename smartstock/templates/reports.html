@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Stock Report{% endblock %}
+{% block heading %}Stock Report by Category{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="report-head">
+    <div><b>Go-Mart</b> — Current stock levels<br><span class="muted small">Generated {{ generated_at }} by {{ g.user.full_name }}</span></div>
+    <button class="btn btn-light no-print" onclick="window.print()">Print</button>
+  </div>
+  <table class="table">
+    <thead><tr><th>Category</th><th class="r">No. of products</th><th class="r">Total quantity</th><th class="r">Low-stock items</th></tr></thead>
+    <tbody>
+    {% for r in rows %}
+      <tr class="{{ 'low' if r.low_count }}"><td>{{ r.category_name }}</td><td class="r">{{ r.product_count }}</td><td class="r">{{ r.total_quantity }}</td><td class="r">{{ r.low_count }}</td></tr>
+    {% endfor %}
+    </tbody>
+    <tfoot><tr><th>Total</th><th class="r">{{ total_products }}</th><th class="r">{{ total_quantity }}</th><th class="r">{{ total_low }}</th></tr></tfoot>
+  </table>
+</div>
+<div class="card">
+  <h2>Product details</h2>
+  <table class="table">
+    <thead><tr><th>Category</th><th>Product</th><th class="r">Quantity</th><th class="r">Reorder level</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for p in details|sort(attribute='category_name') %}
+      <tr class="{{ 'low' if p.is_low }}"><td>{{ p.category_name }}</td><td>{{ p.name }}</td><td class="r">{{ p.quantity }}</td><td class="r">{{ p.reorder_level }}</td>
+      <td>{% if p.is_low %}<span class="tag tag-low">LOW</span>{% else %}OK{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

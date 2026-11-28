@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Add' if mode == 'add' else 'Edit' }} Account{% endblock %}
+{% block heading %}{{ 'Add Staff Account' if mode == 'add' else 'Edit Account' }}{% endblock %}
+{% block content %}
+<form class="card form" method="post">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  {% if mode == 'add' %}
+  <label>Username <input name="username" value="{{ form.username or '' }}" maxlength="30" required></label>
+  {% else %}
+  <p>Username: <b>{{ account.username }}</b> ({{ 'Owner' if account.role == 'OWNER' else 'Staff' }})</p>
+  {% endif %}
+  <label>Full name <input name="full_name" value="{{ form.full_name or (account.full_name if account else '') }}" maxlength="80" required></label>
+  <label>{{ 'Password' if mode == 'add' else 'New password (leave blank to keep)' }}
+    <input name="password" type="password" minlength="6" {{ 'required' if mode == 'add' }} autocomplete="new-password"></label>
+  {% if mode == 'edit' and account.role != 'OWNER' %}
+  <label>Status
+    <select name="is_active">
+      <option value="1" {{ 'selected' if account.is_active }}>Active</option>
+      <option value="0" {{ 'selected' if not account.is_active }}>Deactivated (cannot log in)</option>
+    </select>
+  </label>
+  {% elif mode == 'edit' %}<input type="hidden" name="is_active" value="1">{% endif %}
+  <div class="actions">
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-light" href="{{ url_for('users.list_users') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
