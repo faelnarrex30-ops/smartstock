@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Record Stock{% endblock %}
+{% block heading %}Record Stock{% endblock %}
+{% block content %}
+<form class="card form stock-form" method="post">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <div class="toggle">
+    <label class="opt opt-in"><input type="radio" name="type" value="IN" {{ 'checked' if movement != 'OUT' }}> Stock In <small>(delivery)</small></label>
+    <label class="opt opt-out"><input type="radio" name="type" value="OUT" {{ 'checked' if movement == 'OUT' }}> Stock Out <small>(sold / used)</small></label>
+  </div>
+  <label><span class="step">1</span> Product
+    <select name="product_id" required>
+      <option value="">-- choose product --</option>
+      {% for p in products %}<option value="{{ p.product_id }}" {{ 'selected' if selected|string == p.product_id|string }}>{{ p.name }} ({{ p.category_name }}) — on hand: {{ p.quantity }}</option>{% endfor %}
+    </select>
+  </label>
+  <label><span class="step">2</span> Quantity <input name="quantity" type="number" min="1" step="1" value="{{ form.quantity or '' }}" required autofocus></label>
+  <label>Remarks <small class="muted">(optional)</small> <input name="remarks" maxlength="120" value="{{ form.remarks or '' }}" placeholder="e.g. delivery from supplier"></label>
+  <div class="actions"><button class="btn btn-primary btn-big" type="submit"><span class="step light">3</span> Save</button></div>
+</form>
+<section class="card">
+  <h2>Last 5 movements</h2>
+  {% include "_history_rows.html" with context %}
+</section>
+{% endblock %}

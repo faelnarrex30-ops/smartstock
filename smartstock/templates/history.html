@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Transaction History{% endblock %}
+{% block heading %}Transaction History{% endblock %}
+{% block content %}
+<form class="filters card" method="get">
+  <label>Product
+    <select name="product">
+      <option value="">All products</option>
+      {% for p in products %}<option value="{{ p.product_id }}" {{ 'selected' if product_id|string == p.product_id|string }}>{{ p.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Type
+    <select name="type">
+      <option value="">In and Out</option>
+      <option value="IN" {{ 'selected' if movement == 'IN' }}>Stock In only</option>
+      <option value="OUT" {{ 'selected' if movement == 'OUT' }}>Stock Out only</option>
+    </select>
+  </label>
+  <button class="btn btn-primary" type="submit">Filter</button>
+  <a class="btn btn-light" href="{{ url_for('history.list_history') }}">Clear</a>
+</form>
+<div class="card">
+  <p class="muted small">{{ rows|length }} record(s). History cannot be edited or deleted.</p>
+  {% set show_remarks = True %}
+  {% include "_history_rows.html" with context %}
+</div>
+{% endblock %}

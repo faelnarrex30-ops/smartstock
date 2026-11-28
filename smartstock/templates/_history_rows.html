@@ -1,0 +1,14 @@
+{% set list = recent if recent is defined else rows %}
+{% if list %}
+<table class="table">
+  <thead><tr><th>Date / time</th><th>Product</th><th>Type</th><th class="r">Qty</th><th class="r">Balance</th><th>By</th>{% if show_remarks %}<th>Remarks</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for t in list %}
+    <tr><td class="nowrap">{{ t.created_at }}</td><td>{{ t.product_name }}</td>
+    <td><span class="tag tag-{{ t.type|lower }}">{{ 'IN' if t.type == 'IN' else 'OUT' }}</span></td>
+    <td class="r">{{ t.quantity }}</td><td class="r">{{ t.balance_after }}</td><td>{{ t.username }}</td>
+    {% if show_remarks %}<td>{{ t.remarks or '' }}</td>{% endif %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="muted">No stock movements yet.</p>{% endif %}
