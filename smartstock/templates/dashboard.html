@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="stats">
+  <div class="stat"><div class="num">{{ counts.products }}</div><div class="lbl">Products</div></div>
+  <div class="stat {{ 'stat-alert' if counts.low }}"><div class="num">{{ counts.low }}</div><div class="lbl">Low-stock items</div></div>
+  <div class="stat"><div class="num">{{ counts.categories }}</div><div class="lbl">Categories</div></div>
+  <div class="stat"><div class="num">{{ counts.today_moves }}</div><div class="lbl">Stock movements today</div></div>
+</div>
+<div class="quick">
+  <a class="btn btn-primary" href="{{ url_for('stock.record', type='IN') }}">+ Stock In</a>
+  <a class="btn btn-out" href="{{ url_for('stock.record', type='OUT') }}">− Stock Out</a>
+  <a class="btn btn-light" href="{{ url_for('products.add') }}">Add Product</a>
+</div>
+<div class="grid2">
+  <section class="card">
+    <h2>Needs restocking</h2>
+    {% if low_items %}
+    <table class="table">
+      <thead><tr><th>Product</th><th>Category</th><th class="r">Qty</th><th class="r">Reorder level</th><th></th></tr></thead>
+      <tbody>
+      {% for p in low_items %}
+        <tr class="low"><td>{{ p.name }}</td><td>{{ p.category_name }}</td><td class="r"><b>{{ p.quantity }}</b></td><td class="r">{{ p.reorder_level }}</td>
+        <td class="nowrap"><a class="btn btn-sm btn-primary" href="{{ url_for('stock.record', product_id=p.product_id, type='IN') }}">Stock In</a></td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% else %}<p class="muted">No products are low on stock. 👍</p>{% endif %}
+  </section>
+  <section class="card">
+    <h2>Recent stock movements</h2>
+    {% include "_history_rows.html" with context %}
+  </section>
+</div>
+{% endblock %}
