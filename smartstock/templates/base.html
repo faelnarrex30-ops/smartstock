@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SmartStock{% endblock %} · Go-Mart</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if g.user %}
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">Smart<span>Stock</span><small>Go-Mart Inventory</small></div>
+    {% set ep = request.endpoint or '' %}
+    <nav>
+      <a href="{{ url_for('dashboard.home') }}" class="{{ 'active' if ep.startswith('dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('products.list_products') }}" class="{{ 'active' if ep.startswith('products') }}">Products</a>
+      <a href="{{ url_for('stock.record') }}" class="{{ 'active' if ep.startswith('stock') }}">Record Stock</a>
+      <a href="{{ url_for('history.list_history') }}" class="{{ 'active' if ep.startswith('history') }}">Transaction History</a>
+      {% if g.user.role == 'OWNER' %}
+      <div class="nav-label">Owner</div>
+      <a href="{{ url_for('reports.stock_report') }}" class="{{ 'active' if ep.startswith('reports') }}">Stock Report</a>
+      <a href="{{ url_for('categories.manage') }}" class="{{ 'active' if ep.startswith('categories') }}">Categories</a>
+      <a href="{{ url_for('users.list_users') }}" class="{{ 'active' if ep.startswith('users') }}">User Management</a>
+      {% endif %}
+    </nav>
+    <div class="version">v{{ config.APP_VERSION }}</div>
+  </aside>
+  <main class="content">
+    <header class="topbar">
+      <h1>{% block heading %}{% endblock %}</h1>
+      <div class="who">
+        <span>{{ g.user.full_name }}</span>
+        <span class="role role-{{ g.user.role|lower }}">{{ 'Owner' if g.user.role == 'OWNER' else 'Staff' }}</span>
+        <form method="post" action="{{ url_for('auth.logout') }}">
+          <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+          <button class="btn btn-light btn-sm" type="submit">Log out</button>
+        </form>
+      </div>
+    </header>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}
+  {% block public %}{% endblock %}
+{% endif %}
+</body>
+</html>

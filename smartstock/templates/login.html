@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block public %}
+<div class="login-page">
+  <form class="login-card" method="post">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <div class="brand big">Smart<span>Stock</span></div>
+    <p class="muted">Go-Mart Inventory Management System</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for cat, msg in messages %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    <label>Username <input name="username" autocomplete="username" autofocus required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn btn-primary btn-block" type="submit">Log in</button>
+    <p class="muted small">Authorized Go-Mart personnel only.</p>
+  </form>
+</div>
+{% endblock %}
