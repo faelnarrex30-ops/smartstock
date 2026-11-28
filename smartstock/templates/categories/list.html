@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Categories{% endblock %}
+{% block heading %}Categories{% endblock %}
+{% block content %}
+<form class="filters card" method="post">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <label>New category <input name="name" maxlength="40" required placeholder="e.g. Frozen Goods"></label>
+  <button class="btn btn-primary" type="submit">Add Category</button>
+</form>
+<div class="card">
+  <table class="table">
+    <thead><tr><th>Category</th><th class="r">Products</th></tr></thead>
+    <tbody>{% for c in categories %}<tr><td>{{ c.name }}</td><td class="r">{{ c.product_count }}</td></tr>{% endfor %}</tbody>
+  </table>
+</div>
+{% endblock %}

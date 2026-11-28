@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+{% block heading %}Products{% endblock %}
+{% block content %}
+<form class="filters card" method="get">
+  <label>Search name <input name="q" value="{{ q }}" placeholder="e.g. coke"></label>
+  <label>Category
+    <select name="category">
+      <option value="">All categories</option>
+      {% for c in categories %}<option value="{{ c.category_id }}" {{ 'selected' if category_id|string == c.category_id|string }}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </label>
+  <label class="check"><input type="checkbox" name="low" value="1" {{ 'checked' if low_only }}> Low stock only</label>
+  <button class="btn btn-primary" type="submit">Search</button>
+  <a class="btn btn-light" href="{{ url_for('products.list_products') }}">Clear</a>
+  <a class="btn btn-light push-right" href="{{ url_for('products.add') }}">+ Add Product</a>
+</form>
+<div class="card">
+  <p class="muted small">{{ products|length }} product(s) found.</p>
+  {% if products %}
+  <table class="table">
+    <thead><tr><th>Product</th><th>Category</th><th class="r">Quantity</th><th class="r">Reorder level</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for p in products %}
+      <tr class="{{ 'low' if p.is_low }}">
+        <td>{{ p.name }}</td><td>{{ p.category_name }}</td>
+        <td class="r"><b>{{ p.quantity }}</b></td><td class="r">{{ p.reorder_level }}</td>
+        <td>{% if p.is_low %}<span class="tag tag-low">LOW STOCK</span>{% else %}<span class="tag tag-ok">OK</span>{% endif %}</td>
+        <td class="nowrap">
+          <a class="btn btn-sm btn-primary" href="{{ url_for('stock.record', product_id=p.product_id, type='IN') }}">In</a>
+          <a class="btn btn-sm btn-out" href="{{ url_for('stock.record', product_id=p.product_id, type='OUT') }}">Out</a>
+          <a class="btn btn-sm btn-light" href="{{ url_for('history.list_history', product=p.product_id) }}">History</a>
+          <a class="btn btn-sm btn-light" href="{{ url_for('products.edit', product_id=p.product_id) }}">Edit</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p>No products match your search.</p>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Add' if mode == 'add' else 'Edit' }} Product{% endblock %}
+{% block heading %}{{ 'Add Product' if mode == 'add' else 'Edit Product' }}{% endblock %}
+{% block content %}
+{% set val = form if form else (product or {}) %}
+<form class="card form" method="post">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <label>Product name <input name="name" value="{{ val.name or '' }}" maxlength="80" required></label>
+  <label>Category
+    <select name="category_id" required>
+      <option value="">-- choose --</option>
+      {% for c in categories %}<option value="{{ c.category_id }}" {{ 'selected' if (val.category_id|string) == (c.category_id|string) }}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </label>
+  {% if mode == 'add' %}
+  <label>Starting quantity <input name="quantity" type="number" min="0" step="1" value="{{ val.quantity or 0 }}" required></label>
+  {% else %}
+  <p class="muted">Current quantity: <b>{{ product.quantity }}</b>. Quantity can only change through Stock In / Stock Out so the history stays correct.</p>
+  {% endif %}
+  {% if g.user.role == 'OWNER' %}
+  {% set rl = val.reorder_level %}
+  {% if rl is undefined or rl is none or rl == '' %}{% set rl = config.DEFAULT_REORDER_LEVEL %}{% endif %}
+  <label>Reorder level <input name="reorder_level" type="number" min="0" step="1" value="{{ rl }}"></label>
+  <p class="muted small">The product is flagged LOW STOCK when quantity is at or below this number.</p>
+  {% else %}
+  <p class="muted small">Reorder level: {{ product.reorder_level if product else config.DEFAULT_REORDER_LEVEL }} (only the owner can change this).</p>
+  {% endif %}
+  <div class="actions">
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-light" href="{{ url_for('products.list_products') }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
