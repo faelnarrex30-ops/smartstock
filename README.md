@@ -95,5 +95,5 @@ Instructor: Elbert Moyon. AI assistance (Claude, by Anthropic) was used for part
 - Not yet tested with real Go-Mart staff or on the store computer.
 
 ## 10. Final version
-Version: v1.1.0  
-Final commit ID: `<TEAM TO FILL>`              Date: `<TEAM TO FILL>`
+Version: v1.1.0 (see the "v1.1.0" release on GitHub)
+Code completed in commit c23d22a (28 Nov 2026). This README update is the final commit, tagged v1.1.0.
