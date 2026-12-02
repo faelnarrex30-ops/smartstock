@@ -8,3 +8,5 @@ SmartStock: Go-Mart Inventory Management System
 - Marc Joven Gauran – UI/UX Designer / Tester – staff interview with Ej, found that FR-07 was not testable, SRS v1.0 review, testing
 
 - Bernabe Udarbe II - Database Developer / Evidence Custodian - Interviewed the Go-Mart owner together with Rex (elicitation E1), Wrote SRS v0.2 with Ej: non-functional requirements, data, business rules and traceability, Testing of the system (LW11)
+
+- Rex C. Faelnar – Project Manager / System Developer – owner interview with Bernabe, record-book analysis, SRS v0.1 draft, database, GitHub repository and release v1.1.0
